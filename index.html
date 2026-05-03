@@ -16,6 +16,7 @@
       padding: 15px;
       width: 300px;
       border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
 
     img {
@@ -32,6 +33,7 @@
       border: none;
       border-radius: 5px;
       font-weight: bold;
+      cursor: pointer;
     }
 
     .ad {
@@ -42,6 +44,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 8px;
     }
 
     #popup {
@@ -69,19 +72,20 @@
 👉 After opening, come back and click again to download
 </div>
 
-<script>
-const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8"; // 🔴 PUT YOUR REAL SMARTLINK HERE
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
-// 🔥 You can add ANY link here
-const data = [
-  {
-    image: "https://picsum.photos/300",
-    link: "https://example.com/file.zip"
-  }
-];
+<script>
+const supabaseClient = supabase.createClient(
+  "https://rswseejjluqhvaahwvsm.supabase.co",   // 🔴 replace
+  "sb_publishable_gAIohic5Tem356vxfFxH3Q_yK5a9avN"       // 🔴 replace
+);
+
+const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8"; // 🔴 replace
 
 const container = document.getElementById("container");
 
+// popup message
 function showPopup() {
   const popup = document.getElementById("popup");
   popup.style.display = "block";
@@ -91,57 +95,75 @@ function showPopup() {
   }, 3000);
 }
 
-data.forEach((item, index) => {
-  const card = document.createElement("div");
-  card.className = "card";
+// load data from supabase
+async function loadData() {
+  const { data, error } = await supabaseClient
+    .from("downloads")
+    .select("*");
 
-  const img = document.createElement("img");
-  img.src = item.image;
-
-  const btn = document.createElement("button");
-
-  const key = "clicked_" + index;
-
-  function updateBtn() {
-    if (!localStorage.getItem(key)) {
-      btn.innerText = "🔓 Click 1: Open Link";
-    } else {
-      btn.innerText = "⬇️ Click 2: Download";
-    }
+  if (error) {
+    console.log("Error:", error);
+    return;
   }
 
-  updateBtn();
+  container.innerHTML = "";
 
-  btn.onclick = () => {
-    // FIRST CLICK → SMARTLINK
-    if (!localStorage.getItem(key)) {
-      localStorage.setItem(key, "true");
-      updateBtn();
+  data.forEach((item) => {
 
-      window.open(smartLink, "_blank");
-      showPopup();
-    } 
-    // SECOND CLICK → REAL LINK
-    else {
-      if (item.link && item.link.startsWith("http")) {
-        window.open(item.link, "_blank");
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = item.image;
+
+    const btn = document.createElement("button");
+
+    // unique per item
+    const key = "file_click_" + item.id;
+
+    function updateBtn() {
+      if (!localStorage.getItem(key)) {
+        btn.innerText = "🔓 Click 1: Open Link";
       } else {
-        alert("❌ Link not available");
+        btn.innerText = "⬇️ Click 2: Download";
       }
     }
-  };
 
-  card.appendChild(img);
-  card.appendChild(btn);
-  container.appendChild(card);
+    updateBtn();
 
-  // 🔴 AD SECTION (Replace with Adsterra code later)
-  const ad = document.createElement("div");
-  ad.className = "ad";
-  ad.innerHTML = "Ad here";
+    btn.onclick = () => {
+      // FIRST CLICK
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, "true");
+        updateBtn();
 
-  container.appendChild(ad);
-});
+        window.open(smartLink, "_blank");
+        showPopup();
+      } 
+      // SECOND CLICK
+      else {
+        if (item.link && item.link.startsWith("http")) {
+          window.open(item.link, "_blank");
+        } else {
+          alert("❌ Link not available");
+        }
+      }
+    };
+
+    card.appendChild(img);
+    card.appendChild(btn);
+    container.appendChild(card);
+
+    // ad block (replace later with adsterra code)
+    const ad = document.createElement("div");
+    ad.className = "ad";
+    ad.innerHTML = "Ad here";
+
+    container.appendChild(ad);
+  });
+}
+
+loadData();
 </script>
 
 </body>
