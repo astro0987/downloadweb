@@ -72,20 +72,21 @@
 👉 After opening, come back and click again to download
 </div>
 
-<!-- Supabase CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
 <script>
+// 🔴 PUT YOUR SUPABASE DETAILS
 const supabaseClient = supabase.createClient(
-  "https://rswseejjluqhvaahwvsm.supabase.co",   // 🔴 replace
-  "sb_publishable_gAIohic5Tem356vxfFxH3Q_yK5a9avN"       // 🔴 replace
+  "https://rswseejjluqhvaahwvsm.supabase.co",
+  "sb_publishable_gAIohic5Tem356vxfFxH3Q_yK5a9avN"
 );
 
-const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8"; // 🔴 replace
+// 🔴 YOUR ADSTERRA LINK (already added)
+const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8";
 
 const container = document.getElementById("container");
 
-// popup message
+// popup
 function showPopup() {
   const popup = document.getElementById("popup");
   popup.style.display = "block";
@@ -95,7 +96,7 @@ function showPopup() {
   }, 3000);
 }
 
-// load data from supabase
+// load data
 async function loadData() {
   const { data, error } = await supabaseClient
     .from("downloads")
@@ -108,6 +109,11 @@ async function loadData() {
 
   container.innerHTML = "";
 
+  // ❌ No data → show nothing
+  if (!data || data.length === 0) {
+    return;
+  }
+
   data.forEach((item) => {
 
     const card = document.createElement("div");
@@ -118,11 +124,10 @@ async function loadData() {
 
     const btn = document.createElement("button");
 
-    // unique per item
     const key = "file_click_" + item.id;
 
     function updateBtn() {
-      if (!localStorage.getItem(key)) {
+      if (!sessionStorage.getItem(key)) {
         btn.innerText = "🔓 Click 1: Open Link";
       } else {
         btn.innerText = "⬇️ Click 2: Download";
@@ -132,17 +137,14 @@ async function loadData() {
     updateBtn();
 
     btn.onclick = () => {
-      // FIRST CLICK
-      if (!localStorage.getItem(key)) {
-        localStorage.setItem(key, "true");
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "true");
         updateBtn();
 
         window.open(smartLink, "_blank");
         showPopup();
-      } 
-      // SECOND CLICK
-      else {
-        if (item.link && item.link.startsWith("http")) {
+      } else {
+        if (item.link) {
           window.open(item.link, "_blank");
         } else {
           alert("❌ Link not available");
@@ -154,7 +156,7 @@ async function loadData() {
     card.appendChild(btn);
     container.appendChild(card);
 
-    // ad block (replace later with adsterra code)
+    // ad block (replace later if needed)
     const ad = document.createElement("div");
     ad.className = "ad";
     ad.innerHTML = "Ad here";
