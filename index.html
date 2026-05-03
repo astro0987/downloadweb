@@ -20,6 +20,7 @@
 
     img {
       width: 100%;
+      border-radius: 6px;
     }
 
     button {
@@ -29,6 +30,8 @@
       background: blue;
       color: white;
       border: none;
+      border-radius: 5px;
+      font-weight: bold;
     }
 
     .ad {
@@ -36,18 +39,22 @@
       width: 300px;
       height: 250px;
       background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     #popup {
-      display:none;
-      position:fixed;
-      bottom:20px;
-      left:50%;
-      transform:translateX(-50%);
-      background:#000;
-      color:#fff;
-      padding:10px;
-      border-radius:5px;
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: black;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -63,23 +70,24 @@
 </div>
 
 <script>
-const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8";
+const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8"; // 🔴 PUT YOUR REAL SMARTLINK HERE
 
+// 🔥 You can add ANY link here
 const data = [
   {
-    image: "https://via.placeholder.com/300",
-    link: "https://drive.google.com/file1"
+    image: "https://picsum.photos/300",
+    link: "https://example.com/file.zip"
   }
 ];
 
 const container = document.getElementById("container");
 
 function showPopup() {
-  const p = document.getElementById("popup");
-  p.style.display = "block";
+  const popup = document.getElementById("popup");
+  popup.style.display = "block";
 
   setTimeout(() => {
-    p.style.display = "none";
+    popup.style.display = "none";
   }, 3000);
 }
 
@@ -91,35 +99,43 @@ data.forEach((item, index) => {
   img.src = item.image;
 
   const btn = document.createElement("button");
+
   const key = "clicked_" + index;
 
   function updateBtn() {
     if (!localStorage.getItem(key)) {
-      btn.innerText = "Click 1: Open Link";
+      btn.innerText = "🔓 Click 1: Open Link";
     } else {
-      btn.innerText = "Click 2: Download";
+      btn.innerText = "⬇️ Click 2: Download";
     }
   }
 
   updateBtn();
 
   btn.onclick = () => {
+    // FIRST CLICK → SMARTLINK
     if (!localStorage.getItem(key)) {
       localStorage.setItem(key, "true");
       updateBtn();
 
       window.open(smartLink, "_blank");
       showPopup();
-    } else {
-      window.open(item.link, "_blank");
+    } 
+    // SECOND CLICK → REAL LINK
+    else {
+      if (item.link && item.link.startsWith("http")) {
+        window.open(item.link, "_blank");
+      } else {
+        alert("❌ Link not available");
+      }
     }
   };
 
   card.appendChild(img);
   card.appendChild(btn);
-
   container.appendChild(card);
 
+  // 🔴 AD SECTION (Replace with Adsterra code later)
   const ad = document.createElement("div");
   ad.className = "ad";
   ad.innerHTML = "Ad here";
