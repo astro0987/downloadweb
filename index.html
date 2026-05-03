@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Download Site</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    .card {
+      background: white;
+      margin: 20px auto;
+      padding: 15px;
+      width: 300px;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 100%;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: blue;
+      color: white;
+      border: none;
+    }
+
+    .ad {
+      margin: 20px auto;
+      width: 300px;
+      height: 250px;
+      background: #ddd;
+    }
+
+    #popup {
+      display:none;
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#000;
+      color:#fff;
+      padding:10px;
+      border-radius:5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h3>⚠️ Click button 2 times to download</h3>
+
+<div id="container"></div>
+
+<div id="popup">
+👉 After opening, come back and click again to download
+</div>
+
+<script>
+const smartLink = "https://www.profitablecpmratenetwork.com/rt7ib7ff?key=188a1d215c301447b2272d2747c049c8";
+
+const data = [
+  {
+    image: "https://via.placeholder.com/300",
+    link: "https://drive.google.com/file1"
+  }
+];
+
+const container = document.getElementById("container");
+
+function showPopup() {
+  const p = document.getElementById("popup");
+  p.style.display = "block";
+
+  setTimeout(() => {
+    p.style.display = "none";
+  }, 3000);
+}
+
+data.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.src = item.image;
+
+  const btn = document.createElement("button");
+  const key = "clicked_" + index;
+
+  function updateBtn() {
+    if (!localStorage.getItem(key)) {
+      btn.innerText = "Click 1: Open Link";
+    } else {
+      btn.innerText = "Click 2: Download";
+    }
+  }
+
+  updateBtn();
+
+  btn.onclick = () => {
+    if (!localStorage.getItem(key)) {
+      localStorage.setItem(key, "true");
+      updateBtn();
+
+      window.open(smartLink, "_blank");
+      showPopup();
+    } else {
+      window.open(item.link, "_blank");
+    }
+  };
+
+  card.appendChild(img);
+  card.appendChild(btn);
+
+  container.appendChild(card);
+
+  const ad = document.createElement("div");
+  ad.className = "ad";
+  ad.innerHTML = "Ad here";
+
+  container.appendChild(ad);
+});
+</script>
+
+</body>
+</html>
